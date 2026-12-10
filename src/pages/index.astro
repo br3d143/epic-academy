@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../layouts/Icon.astro';
+import { pathways, classes, site } from '../data.js';
+const fri = classes.filter((c) => c.day === 'Friday');
+---
+<Base>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Nonprofit arts & enrichment · San Gabriel Valley</span>
+        <h1>Where kids find their <span class="hl">stage</span>, their voice and their spark.</h1>
+        <p class="lede">EPIC Academy Inc. provides accessible arts and educational enrichment to children, with a focus on minority communities, through workshops, classes and performance opportunities that build skill, confidence and a love of learning.</p>
+        <div class="hero-actions">
+          <a class="btn" href="/programs">Browse Programs →</a>
+          <a class="btn ghost" href="/support">Support a child</a>
+        </div>
+      </div>
+      <div class="collage">
+        <img class="a" src="/photos/lion-king-ensemble.jpg" alt="Young performers in colorful costumes on stage" />
+        <img class="b" src="/photos/aladdin-duo.jpg" alt="Two smiling students in costume" />
+        <img class="c" src="/photos/aladdin-jafar.jpg" alt="Students in villain and parrot costumes outdoors" />
+        <img class="d" src="/photos/elf-ensemble.jpg" alt="Holiday show cast on a bright stage" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap">
+      <span class="eyebrow">Four pathways</span>
+      <h2>Something for every kind of kid</h2>
+      <p class="lede">Each class meets once a week, and every semester ends in a showcase or exhibit.</p>
+      <div class="tiles" style="margin-top:32px">
+        {pathways.map((p) => (
+          <a class={`tile ${p.color}`} href={`/programs#${p.id}`}>
+            <span class="icon"><Icon name={p.id} /></span>
+            <h3>{p.name}</h3>
+            <p>{p.blurb}</p>
+            <span class="more">See classes →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="next">
+        <div>
+          <span class="eyebrow">Next sessions</span>
+          <h2>New semester starts in January</h2>
+          <p>All classes meet once a week at {site.location}. Thursday's Musical Theatre Workshop opens a new semester session in January. Friday classes run all day.</p>
+          <a class="btn gold" href="/register">Register now →</a>
+        </div>
+        <ul>
+          <li><span>Musical Theatre Workshop</span><strong>Thu 4:00 pm</strong></li>
+          {fri.map((c) => <li><span>{c.name}</span><strong>Fri {c.time.split(' – ')[0]}</strong></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap">
+      <span class="eyebrow">On stage</span>
+      <h2>Every semester ends with a show</h2>
+      <p class="lede" style="margin-bottom:32px">From Lion King to Aladdin, Annie, Grease and Elf, our students take what they learn and put it in front of a real audience.</p>
+      <div class="gallery">
+        <img src="/photos/lion-king-dance.jpg" alt="Student mid-cartwheel during a stage performance" loading="lazy" />
+        <img src="/photos/aladdin-cast.jpg" alt="Full Aladdin cast photo" loading="lazy" />
+        <img src="/photos/grease-cast.jpg" alt="Grease cast in poodle skirts and leather jackets" loading="lazy" />
+        <img src="/photos/lion-king-stage.jpg" alt="Lion King ensemble on stage" loading="lazy" />
+        <img src="/photos/annie-cast.jpg" alt="Annie cast in period costumes" loading="lazy" />
+        <img src="/photos/aladdin-trio.jpg" alt="Three students in matching costumes waving" loading="lazy" />
+        <img src="/photos/elf-stage.jpg" alt="Elves resting on stage during a holiday show" loading="lazy" />
+        <img src="/photos/aladdin-jasmine.jpg" alt="Student in costume seated by a tree" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <img src="/photos/aladdin-genie.jpg" alt="Student in a turban and robe sitting outdoors" loading="lazy" />
+      <div>
+        <span class="eyebrow">For funders & sponsors</span>
+        <h2>Help a child get on stage</h2>
+        <p class="lede">EPIC Academy is a registered California nonprofit (Registry of Charities No. {site.charityNo}). Your gift covers tuition, costumes and supplies for kids who would otherwise miss out.</p>
+        <div class="hero-actions">
+          <a class="btn coral" href="/support">Donate</a>
+          <a class="btn ghost" href="/about">Our mission</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

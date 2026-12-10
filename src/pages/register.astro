@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import { classes, site } from '../data.js';
+---
+<Base title="Register" description="Register your child for an EPIC Academy class.">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Register</span>
+      <h1>Save your child's spot</h1>
+      <p class="lede">Fill this out once and we'll follow up by email with confirmation and next steps. Spots are limited.</p>
+    </div>
+  </section>
+
+  <section class="section tint" style="padding-top:48px">
+    <div class="wrap form-grid">
+      <form class="form" name="registration" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="registration" />
+        <p class="hidden"><label>Don't fill this out: <input name="bot-field" /></label></p>
+
+        <fieldset>
+          <legend>1. Choose class(es)</legend>
+          <div class="checks">
+            {classes.map((c) => (
+              <label class="check"><input type="checkbox" name="classes[]" value={`${c.name} (${c.day} ${c.time})`} data-id={c.id} /><span><strong>{c.name}</strong><br /><span class="muted">{c.day}s · {c.time}</span></span></label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Student</legend>
+          <div class="row">
+            <label>Child's full name<input name="child_name" required autocomplete="off" /></label>
+            <label>Date of birth<input type="date" name="child_dob" required /></label>
+          </div>
+          <div class="row">
+            <label>Grade (current)<input name="child_grade" placeholder="e.g. 3rd" /></label>
+            <label>School<input name="child_school" /></label>
+          </div>
+          <label>Allergies, medical needs or anything we should know<textarea name="medical" rows="3"></textarea></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Parent / guardian</legend>
+          <div class="row">
+            <label>Full name<input name="parent_name" required autocomplete="name" /></label>
+            <label>Phone<input type="tel" name="parent_phone" required autocomplete="tel" /></label>
+          </div>
+          <label>Email<input type="email" name="parent_email" required autocomplete="email" /></label>
+          <div class="row">
+            <label>Emergency contact name<input name="emergency_name" required /></label>
+            <label>Emergency contact phone<input type="tel" name="emergency_phone" required /></label>
+          </div>
+          <label>How did you hear about us?
+            <select name="referral">
+              <option value="">Choose one</option>
+              <option>Friend or family</option><option>School</option><option>Instagram</option><option>Facebook</option><option>Perfect Pointe Dance</option><option>Other</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>4. Waiver</legend>
+          <div class="waiver" tabindex="0" aria-label="Participation waiver">
+            <p><strong>Participation, liability & media release</strong></p>
+            <p>I am the parent or legal guardian of the student named above and give permission for them to take part in EPIC Academy Inc. classes, rehearsals and performances. I understand that arts and movement activities carry some risk of injury, and I accept those risks on behalf of my child.</p>
+            <p>I release EPIC Academy Inc., its staff, instructors, volunteers and host venues from liability for injury, loss or damage arising from participation, except where caused by gross negligence. In an emergency, I authorize EPIC Academy staff to seek medical care for my child if I cannot be reached.</p>
+            <p>I confirm the information on this form is accurate and that I will update EPIC Academy if anything changes.</p>
+            {site.waiverUrl && <p><a href={site.waiverUrl} target="_blank" rel="noopener">Read the full waiver (PDF)</a></p>}
+          </div>
+          <label class="check"><input type="checkbox" name="waiver_agreed" value="yes" required /><span>I have read and agree to the waiver above.</span></label>
+          <label class="check"><input type="checkbox" name="photo_release" value="yes" /><span>EPIC Academy may use photos and video of my child in promotional materials. (Optional)</span></label>
+          <div class="row">
+            <label>Parent / guardian signature (type full name)<input name="signature" required /></label>
+            <label>Date<input type="date" name="signature_date" required /></label>
+          </div>
+        </fieldset>
+
+        <button class="btn" type="submit" style="justify-self:start">Submit registration</button>
+      </form>
+
+      <aside class="aside">
+        <div class="card">
+          <h3>Where & when</h3>
+          <p>All classes meet once a week at <strong>{site.location}</strong>.</p>
+          <p class="muted">Thursday Musical Theatre: new semester starts in January. Friday classes run 9:00 am – 2:25 pm.</p>
+          <p class="muted">Need help paying? Ask about sponsored spots. We don't want cost to keep any child out.</p>
+          <p style="margin:0">Questions? <a href={`mailto:${site.email}`}>{site.email}</a></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    // Pre-check the class picked on the Programs page (/register?class=acting)
+    const id = new URLSearchParams(location.search).get('class');
+    if (id) {
+      const box = document.querySelector(`input[data-id="${CSS.escape(id)}"]`);
+      if (box) box.checked = true;
+    }
+    const today = new Date().toISOString().slice(0, 10);
+    const d = document.querySelector('input[name="signature_date"]');
+    if (d && !d.value) d.value = today;
+  </script>
+</Base>

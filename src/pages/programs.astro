@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../layouts/Icon.astro';
+import ClassCard from '../layouts/ClassCard.astro';
+import { pathways, classes, site } from '../data.js';
+const days = ['Thursday', 'Friday'];
+---
+<Base title="Programs" description="EPIC Academy's four program pathways and current weekly classes in Covina, CA.">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Programs</span>
+      <h1>Four pathways. One weekly class at a time.</h1>
+      <p class="lede">Each class meets once a week, and every semester ends in a showcase or exhibit. Pick a class below and hit Register.</p>
+      <div class="hero-actions"><a class="btn" href="#schedule">Jump to current classes ↓</a></div>
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap pathways">
+      {pathways.map((p) => (
+        <div class={`pathway ${p.color}`} id={p.id}>
+          <span class="icon"><Icon name={p.id} /></span>
+          <h2 style="font-size:1.7rem;margin-top:14px">{p.name}</h2>
+          <ul class="chips">{p.items.map((i) => <li>{i}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" id="schedule">
+    <div class="wrap">
+      <span class="eyebrow">Current classes</span>
+      <h2>This season's schedule</h2>
+      <p class="lede" style="margin-bottom:36px">All classes meet at <strong>{site.location}</strong>. Friday classes run 50 minutes with 5-minute breaks and a lunch break at 12:00 pm.</p>
+      {days.map((d) => (
+        <div class="day-group">
+          <div class="day-head">
+            <h3>{d}s</h3>
+            {d === 'Thursday' && <span class="pill">New semester starts in January</span>}
+            {d === 'Friday' && <span class="muted">Lunch break 12:00 – 12:40 pm</span>}
+          </div>
+          <div class="classes">
+            {classes.filter((c) => c.day === d).map((c) => <ClassCard c={c} />)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

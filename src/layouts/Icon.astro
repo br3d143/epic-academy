@@ -1,0 +1,10 @@
+---
+const { name, size = 26 } = Astro.props;
+const paths = {
+  visual: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.8-.4-1.1-.3-.3-.4-.6-.4-1.1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>',
+  performing: '<path d="M3 5c3 1 6 1 9 0v6a4.5 4.5 0 0 1-9 0z"/><path d="M12 9c3 1 6 1 9 0v6a4.5 4.5 0 0 1-9 0"/><path d="M6 10.5h.01M9 10.5h.01M15 14.5h.01M18 14.5h.01"/><path d="M6.5 13.5c.8.6 1.7.6 2.5 0M15 18c.8-.6 1.7-.6 2.5 0"/>',
+  movement: '<circle cx="12" cy="4.5" r="2"/><path d="M12 7v7M5 10l7 2 7-2M8 21l4-7 4 7"/>',
+  academic: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/>',
+};
+---
+<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={paths[name]} />

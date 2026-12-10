@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data.js';
+---
+<Base title="About">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">About EPIC Academy</span>
+      <h1>Arts and learning, within reach for every child.</h1>
+      <p class="lede">EPIC Academy Inc. provides accessible arts and educational enrichment to children, with a focus on minority communities, through workshops, classes and performance opportunities that build skill, confidence and a love of learning.</p>
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Who we serve</span>
+        <h2>Grade school kids and youth across the San Gabriel Valley</h2>
+        <p>We serve children and youth in West Covina and the surrounding San Gabriel Valley communities, along with greater Los Angeles County and neighboring counties. Our focus is on minority communities, where arts programs are often the first thing cut.</p>
+        <p>Our supplemental workshops and classes sit alongside regular school. Kids get time to paint, sing, act, dance, write and build, and every semester ends with a showcase or exhibit where they get to share what they made.</p>
+      </div>
+      <img src="/photos/lion-king-ensemble.jpg" alt="Students performing together on stage" loading="lazy" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Leadership</span>
+      <h2>The people behind EPIC</h2>
+      <div class="cards" style="margin-top:28px">
+        <div class="card"><h3>Founder & Executive Director</h3><p class="muted">Name and bio coming soon.</p></div>
+        <div class="card"><h3>Board of Directors</h3><p class="muted">Board member names coming soon.</p></div>
+        <div class="card"><h3>Teaching Artists</h3><p class="muted">Our instructors are working artists and educators. Interested in teaching? <a href="/support#volunteer">Let us know.</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap split">
+      <img src="/photos/grease-cast.jpg" alt="Students posing in Grease costumes" loading="lazy" />
+      <div>
+        <span class="eyebrow">Nonprofit status</span>
+        <h2>A registered California nonprofit</h2>
+        <p>EPIC Academy Inc. is a California nonprofit corporation listed with the California Attorney General's Registry of Charitable Trusts.</p>
+        <p><strong>Registry of Charities No. {site.charityNo}</strong></p>
+        <p class="muted">Sponsors and funders: email <a href={`mailto:${site.email}`}>{site.email}</a> for organizational documents.</p>
+        <a class="btn" href="/support">Get Involved →</a>
+      </div>
+    </div>
+  </section>
+</Base>

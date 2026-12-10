@@ -1,0 +1,16 @@
+---
+import { pathways } from '../data.js';
+const { c } = Astro.props;
+const p = pathways.find((x) => x.id === c.pathway);
+---
+<article class={`class-card ${p.color}`}>
+  <span class="tag">{p.name}</span>
+  <h4>{c.name}</h4>
+  {c.note && <span class="pill">{c.note}</span>}
+  <dl>
+    <dt>When</dt><dd>{c.day}s, {c.time}</dd>
+    <dt>Ages</dt><dd>{c.ages}</dd>
+    <dt>Price</dt><dd>{c.price}</dd>
+  </dl>
+  <a class="btn small" href={`/register?class=${c.id}`}>Register</a>
+</article>

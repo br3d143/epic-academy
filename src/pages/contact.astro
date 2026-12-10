@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data.js';
+---
+<Base title="Contact" description="Contact EPIC Academy Inc. in West Covina, CA.">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Contact</span>
+      <h1>Say hello.</h1>
+      <p class="lede">Questions about classes, registration, sponsorship or anything else? Send a message and we'll get back to you.</p>
+    </div>
+  </section>
+
+  <section class="section tint" style="padding-top:48px">
+    <div class="wrap form-grid">
+      <form class="form" name="contact" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="hidden"><label>Don't fill this out: <input name="bot-field" /></label></p>
+        <div class="row">
+          <label>Name<input name="name" required autocomplete="name" /></label>
+          <label>Email<input type="email" name="email" required autocomplete="email" /></label>
+        </div>
+        <label>Subject
+          <select name="subject">
+            <option>Classes & registration</option>
+            <option>Donations & sponsorship</option>
+            <option>Volunteering / teaching</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Message<textarea name="message" rows="6" required></textarea></label>
+        <button class="btn" type="submit" style="justify-self:start">Send message</button>
+      </form>
+
+      <aside class="aside" style="display:grid;gap:18px">
+        <div class="card">
+          <h3>Email</h3>
+          <p style="margin:0"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        </div>
+        <div class="card">
+          <h3>Classes</h3>
+          <p style="margin:0">{site.location}</p>
+        </div>
+        <div class="card">
+          <h3>Service area</h3>
+          <p class="muted" style="margin:0">{site.serviceArea}</p>
+        </div>
+        <div class="card">
+          <h3>Follow along</h3>
+          <p style="margin:0"><a href={site.social.instagram}>Instagram</a> · <a href={site.social.facebook}>Facebook</a> · <a href={site.social.youtube}>YouTube</a></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
